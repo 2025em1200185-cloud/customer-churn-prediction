@@ -1,0 +1,41 @@
+
+CUSTOMER CHURN MODEL - DRIFT MONITORING STRATEGY
+
+1. Monitoring Feature:
+MonthlyCharges is monitored using Population Stability Index (PSI).
+
+2. Baseline:
+The MonthlyCharges distribution from the training dataset
+is used as the reference distribution.
+
+3. Monitoring Frequency:
+Calculate PSI daily or weekly using newly received customer data.
+
+4. Alert Thresholds:
+PSI < 0.10:
+Stable distribution. Continue normal monitoring.
+
+PSI between 0.10 and 0.20:
+Moderate drift. Investigate the incoming data.
+
+PSI > 0.20:
+Significant drift. Trigger an alert and investigate.
+
+5. System Metrics:
+Monitor API request count, response latency,
+HTTP errors and churn probability distribution.
+
+6. Retraining Strategy:
+If significant drift persists, collect representative
+new labelled customer data, retrain the model,
+evaluate it against the existing model and deploy
+only if it meets the required validation criteria.
+
+7. Fallback Strategy:
+If the model is unavailable, return HTTP 503.
+If prediction fails, return a controlled HTTP 500 error.
+Do not generate fabricated predictions.
+
+8. Actual Monitoring Results:
+Actual test data PSI = 0.0166 (Stable).
+Simulated drift PSI = 0.8778 (Significant drift).
